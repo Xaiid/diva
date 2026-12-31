@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { translations } from "../features/Diva/DivaContent";
 import { Lang } from "../components/LangNav/LangNav.types";
 
@@ -10,9 +10,21 @@ type LangContextValue = {
 
 const LangContext = createContext<LangContextValue | null>(null);
 
+declare global {
+  interface Window {
+    threeSeedFooter?: { setLang: (lang: Lang) => void };
+  }
+}
+
 export function LangProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>("en");
   const t = translations[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    window.threeSeedFooter?.setLang(lang);
+  }, [lang]);
+
   return (
     <LangContext.Provider value={{ lang, setLang, t }}>
       {children}

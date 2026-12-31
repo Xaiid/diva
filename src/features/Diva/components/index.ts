@@ -4,6 +4,7 @@ export * from "./SymptomStep";
 export * from "./PeerQuestions";
 export * from "./StepNav";
 export * from "./WelcomeStep";
+export * from "./LandingHero";
 export * from "./OnsetStep";
 export * from "./ImpairmentStep";
 export * from "./CriterionEStep";

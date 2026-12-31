@@ -5,6 +5,7 @@ import {
   PeerQuestions,
   SymptomStep,
   WelcomeStep,
+  LandingHero,
   OnsetStep,
   ImpairmentStep,
   CriterionEStep,
@@ -51,10 +52,14 @@ function Diva() {
   const showResults = step === TOTAL_STEPS - 1;
 
   return (
-    <div className="app">
+    <div className={step === 0 ? "app app-landing" : "app"}>
       <LangNav />
 
-      <WelcomeStep step={step} />
+      {step === 0 ? (
+        <LandingHero onStart={() => next(TOTAL_STEPS, inattItems, hiItems)} />
+      ) : (
+        <WelcomeStep step={step} />
+      )}
 
       {step === 1 && (
         <SymptomStep
@@ -137,7 +142,7 @@ function Diva() {
         />
       )}
 
-      {!showResults && (
+      {!showResults && step > 0 && (
         <StepActions
           step={step}
           back={back}
